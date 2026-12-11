@@ -42,6 +42,7 @@ section { scroll-margin-top: var(--space-3xl); }
 /* banner over a retracting bar */
 .banner { margin: 0; max-width: none; min-height: var(--banner-height); display: flex; align-items: center; justify-content: center; padding: var(--space-xs) var(--gutter); background: var(--color-paper-2); border-bottom: 1px solid var(--color-rule); font-size: var(--text-sm); text-align: center; }
 .banner a { color: var(--color-ink-2); }
+.banner__short { display: none; }
 .banner a:hover { color: var(--color-accent); }
 .bar { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: 1px solid var(--color-rule); transition: transform var(--dur-short) var(--ease-out); }
 .bar.is-away { transform: translateY(-100%); }
@@ -210,8 +211,12 @@ pre.well { padding: var(--space-lg); white-space: pre-wrap; overflow-wrap: anywh
   .index th, .index td { display: block; padding: 0; border: 0; }
   .rows > div { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 60rem) {
+  .banner__long { display: none; }
+  .banner__short { display: inline; }
+}
 @media (max-width: 40rem) {
-  .banner { font-size: var(--text-xs); }
+  .banner { padding-inline: var(--space-xs); font-size: var(--text-xs); }
   .install__body { flex-direction: column; }
   .install__cmd { align-items: baseline; white-space: normal; }
   .install__copy { align-self: stretch; margin: 0; }
