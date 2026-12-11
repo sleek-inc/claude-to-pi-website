@@ -12,6 +12,7 @@ python3 -m http.server 8000
 
 - The plugin's messaging, commands and sample output come from the plugin's README (0.7.0).
 - Provider and model counts (43 providers, 206 Bedrock models, 335 on Vercel AI Gateway, 528 on OpenRouter, 75 image models) and every model reference were read from pi 1.8.0's bundled catalog. Recount them when pi's catalog moves.
+- The Yeta and Asari tabs use each service's own documented base URL and model id (both OpenAI-compatible; Yeta is Anthropic-compatible too) in pi's `models.json` format. They have not been run.
 - The Juice-1 and ElevenLabs recipes follow each project's own MCP docs and pi's `pi mcp add` syntax. They have not been run end to end through the plugin.
 
 ## Design

@@ -122,7 +122,7 @@
       <li style="--i:1"><h3>Agent tool</h3><p><code>pi:agent</code>, <code>pi:explore</code> or your agent file.</p></li>
       <li style="--i:2"><h3>claude-to-pi</h3><p>Maps the call onto pi’s flags.</p></li>
       <li style="--i:3"><h3>pi</h3><p>Runs the model with its own tools.</p></li>
-      <li style="--i:4" class="map__out"><p class="figure">43</p><p>providers built into pi 1.8, plus your own.</p></li>
+      <li style="--i:4" class="map__out"><p class="figure">43</p><p>providers built into pi 1.8, plus any compatible endpoint.</p></li>
     </ol>
     <p class="map__back"><span><b aria-hidden="true">&lt;--</b> Back to Claude: the report, files changed, tokens and cost.</span></p>
     <div class="agentfile">
@@ -193,7 +193,7 @@
   <div class="container">
     <div class="head head--split">
       <h2>Name it after your provider.</h2>
-      <p class="lead">Anything pi can sign in to, Claude Code can delegate to.</p>
+      <p class="lead">Built-in providers, or any OpenAI- or Anthropic-compatible endpoint.</p>
     </div>
     <div class="switch" data-tabs>
       <div class="switch__tabs" role="tablist" aria-label="Providers">
@@ -204,6 +204,8 @@
         <button class="tab" type="button" role="tab" id="pv-azure" aria-controls="pp-azure" aria-selected="false" tabindex="-1">azure</button>
         <button class="tab" type="button" role="tab" id="pv-openrouter" aria-controls="pp-openrouter" aria-selected="false" tabindex="-1">openrouter</button>
         <button class="tab" type="button" role="tab" id="pv-copilot" aria-controls="pp-copilot" aria-selected="false" tabindex="-1">copilot</button>
+        <button class="tab" type="button" role="tab" id="pv-yeta" aria-controls="pp-yeta" aria-selected="false" tabindex="-1">yeta</button>
+        <button class="tab" type="button" role="tab" id="pv-asari" aria-controls="pp-asari" aria-selected="false" tabindex="-1">asari</button>
         <button class="tab" type="button" role="tab" id="pv-ollama" aria-controls="pp-ollama" aria-selected="false" tabindex="-1">ollama</button>
         <button class="tab" type="button" role="tab" id="pv-any" aria-controls="pp-any" aria-selected="false" tabindex="-1">anything</button>
       </div>
@@ -288,6 +290,38 @@ model: <span class="arg">pi:github-copilot/gpt-6-sol</span>
 <span class="dim"># sign in once</span>
 <span class="dim">$</span> pi auth login github-copilot</pre>
       </div>
+      <div class="alias" role="tabpanel" id="pp-yeta" aria-labelledby="pv-yeta" tabindex="0">
+        <div class="alias__say">
+          <p class="alias__name">claude-to-<span class="arg">yeta</span></p>
+          <p>An OpenAI- and Anthropic-compatible endpoint with zero data retention.</p>
+        </div>
+        <pre class="well recipe"><span class="dim"># ~/.pi/agent/models.json</span>
+"yeta": {
+  "baseUrl": "https://platform.yeta.ai/v1",
+  "api": "openai-completions",
+  "apiKey": "$YETA_API_KEY",
+  "models": [{ "id": "deepseek-v4.1-flash" }]
+}
+
+<span class="dim"># .claude/agents/reviewer.md</span>
+model: <span class="arg">pi:yeta/deepseek-v4.1-flash</span></pre>
+      </div>
+      <div class="alias" role="tabpanel" id="pp-asari" aria-labelledby="pv-asari" tabindex="0">
+        <div class="alias__say">
+          <p class="alias__name">claude-to-<span class="arg">asari</span></p>
+          <p>DeepSeek V4.1 Flash on an OpenAI-compatible endpoint built for speed.</p>
+        </div>
+        <pre class="well recipe"><span class="dim"># ~/.pi/agent/models.json</span>
+"asari": {
+  "baseUrl": "https://api.asari.ai/api/v1/serving",
+  "api": "openai-completions",
+  "apiKey": "$ASARI_API_KEY",
+  "models": [{ "id": "deepseek-v4.1-flash-1017" }]
+}
+
+<span class="dim"># .claude/agents/reviewer.md</span>
+model: <span class="arg">pi:asari/deepseek-v4.1-flash-1017</span></pre>
+      </div>
       <div class="alias" role="tabpanel" id="pp-ollama" aria-labelledby="pv-ollama" tabindex="0">
         <div class="alias__say">
           <p class="alias__name">claude-to-<span class="arg">ollama</span></p>
@@ -307,15 +341,15 @@ model: <span class="arg">pi:ollama/qwen2.5-coder:7b</span></pre>
       <div class="alias" role="tabpanel" id="pp-any" aria-labelledby="pv-any" tabindex="0">
         <div class="alias__say">
           <p class="alias__name">claude-to-<span class="arg">anything</span></p>
-          <p>A pi provider extension covers custom protocols and sign-in flows.</p>
+          <p>Any OpenAI- or Anthropic-compatible endpoint is one models.json entry. Other protocols take a pi extension.</p>
         </div>
-        <pre class="well recipe"><span class="dim"># a pi extension</span>
-pi.registerProvider("your-provider", {
-  baseUrl: "https://api.your-provider.example/v1",
-  apiKey: "$YOUR_PROVIDER_API_KEY",
-  api: "openai-completions",
-  models: [{ type: "chat", id: "your-model" }]
-});
+        <pre class="well recipe"><span class="dim"># ~/.pi/agent/models.json</span>
+"your-provider": {
+  "baseUrl": "https://api.your-provider.example/v1",
+  "api": "openai-completions", <span class="dim"># or "anthropic-messages"</span>
+  "apiKey": "$YOUR_PROVIDER_API_KEY",
+  "models": [{ "id": "your-model" }]
+}
 
 <span class="dim"># .claude/agents/reviewer.md</span>
 model: <span class="arg">pi:your-provider/your-model</span></pre>
