@@ -361,29 +361,34 @@ model: <span class="arg">pi:your-provider/your-model</span></pre>
 <section class="sect sect--ruled" id="makers">
   <div class="container">
     <div class="head head--split">
-      <h2>A designer,<br>a composer,<br>a painter.</h2>
-      <p class="lead">Specialist models plug into pi.</p>
+      <h2>A judge,<br>a painter,<br>a researcher.</h2>
+      <p class="lead">Models that never write code.</p>
     </div>
     <div class="bento">
       <article class="tile tile--lead">
-        <h3>Design the landing page</h3>
-        <p>Juice-1 is a design taste model with its own MCP server.</p>
-        <pre><span class="dim">$</span> pi mcp add juice <span class="arg nb">--url</span> <span class="arg">https://api.tryjuice.ai/mcp</span>
-<span class="dim">$</span> pi mcp login juice</pre>
+        <h3>Triage the support inbox</h3>
+        <p>Jev, TypeSafe’s decision model, answers typed questions with probabilities.</p>
+        <pre><span class="dim"># ~/.pi/agent/settings.json</span>
+"defaultTools": ["+codemode"]
+
+<span class="dim"># in codemode</span>
+const jev = await models.getModelOfType(
+  "classifier", <span class="arg nb">"typesafe", "jev-latest"</span>);
+const result = await models.classify(jev, { state, questions });</pre>
       </article>
       <article class="tile">
-        <h3>Compose the soundtrack</h3>
-        <p>ElevenLabs’ MCP server has a compose_music tool.</p>
-        <pre><span class="dim">$</span> pi mcp add elevenlabs <span class="nb">--env ELEVENLABS_API_KEY=your-key</span> <span class="arg nb">-- uvx elevenlabs-mcp</span></pre>
+        <h3>Moderate the comment queue</h3>
+        <p>Clef answers yes or no about text and images.</p>
+        <pre><span class="arg">openrouter/cloudflare/clef</span></pre>
       </article>
       <article class="tile">
         <h3>Paint the hero image</h3>
-        <p>75 image models in pi’s catalog, FLUX 3 to Nano Banana.</p>
+        <p>75 image models, FLUX 3 to Nano Banana.</p>
         <pre><span class="arg">openrouter/black-forest-labs/flux-3-image</span></pre>
       </article>
       <article class="tile tile--lead">
         <h3>Draw the logo in vectors</h3>
-        <p>Recraft V4.1 Pro Vector, from a codemode script.</p>
+        <p>Recraft V4.1 Pro Vector, from the same kind of script.</p>
         <pre><span class="arg">openrouter/recraft/recraft-v4.1-pro-vector</span></pre>
       </article>
     </div>
@@ -396,13 +401,13 @@ model: <span class="arg">pi:your-provider/your-model</span></pre>
     <table class="index">
       <thead><tr><th scope="col">Job</th><th scope="col">Model</th><th scope="col">Reference in pi 1.8</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Judge and route</th><td>Jev, a decision model</td><td><code>typesafe/jev-latest</code></td></tr>
+        <tr><th scope="row">Approve or bounce a claim</th><td>GPT-6 Luna, a decision model</td><td><code>openai/gpt-6-luna</code></td></tr>
+        <tr><th scope="row">Hold text to a policy</th><td>Safety GPT OSS 20B</td><td><code>groq/openai/gpt-oss-safeguard-20b</code></td></tr>
         <tr><th scope="row">Research in depth</th><td>Gemini Deep Research</td><td><code>google/deep-research-preview-04-2026</code></td></tr>
-        <tr><th scope="row">Review for security</th><td>GPT-6 Cyber</td><td><code>openai/gpt-6-cyber</code></td></tr>
-        <tr><th scope="row">Plan a robot’s move</th><td>Gemini Robotics-ER 2</td><td><code>google/gemini-robotics-er-2-preview</code></td></tr>
         <tr><th scope="row">Read a contract</th><td>GLM 5.3 FlashX Legal</td><td><code>openrouter/z-ai/glm-5.3-flashx-legal</code></td></tr>
-        <tr><th scope="row">Answer at speed</th><td>Qwen3.8 27B on Cerebras</td><td><code>cerebras/qwen-3.8-27b</code></td></tr>
-        <tr><th scope="row">Stay on your machine</th><td>Any GGUF file</td><td>pi’s llama.cpp router</td></tr>
+        <tr><th scope="row">Read a clinical paper</th><td>GPT-6 Astra Healthcare</td><td><code>openai/gpt-6-astra-healthcare</code></td></tr>
+        <tr><th scope="row">Plan a robot’s move</th><td>Gemini Robotics-ER 2</td><td><code>google/gemini-robotics-er-2-preview</code></td></tr>
+        <tr><th scope="row">Write in Arabic or Tamil</th><td>Mistral Saba</td><td><code>openrouter/mistralai/mistral-saba</code></td></tr>
       </tbody>
     </table>
   </div>
