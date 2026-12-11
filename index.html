@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claude-to-pi: Claude Code subagents on any model</title>
+<meta name="description" content="A Claude Code plugin that runs subagents on pi, so Claude can hand work to Bedrock, Vercel, Cloudflare, OpenRouter, local models or any provider pi supports.">
+<meta property="og:title" content="claude-to-pi: Claude Code subagents on any model">
+<meta property="og:description" content="Run Claude Code subagents on pi, with any provider and model pi supports.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a120c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<p class="banner"><a href="https://github.com/tistaharahap/claude-to-pi/blob/main/CHANGELOG.md">New: deny rules apply inside pi.</a></p>
+<header class="bar" data-bar>
+  <div class="container bar__in">
+    <a class="mark" href="#top" aria-label="claude-to-pi, back to the top">claude-to-pi</a>
+    <button class="bar__menu" type="button" aria-expanded="false" aria-controls="bar-links" data-menu>menu</button>
+    <nav class="bar__links" id="bar-links" aria-label="Sections">
+      <a href="#map">how it works</a>
+      <a href="#run">what it does</a>
+      <a href="#any-model">any model</a>
+      <a href="#makers">specialists</a>
+      <a href="#questions">questions</a>
+    </nav>
+    <a class="bar__src" href="https://github.com/tistaharahap/claude-to-pi">source</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__head">
+      <h1>Claude Code subagents on any model.</h1>
+      <p class="lead">A plugin that runs Claude’s subagents on pi, the multi-provider coding agent.</p>
+    </div>
+    <figure class="art" role="img" aria-label="The letter pi, printed in the names of the 43 providers pi has built in" data-art>
+      <pre aria-hidden="true">
+
+
+
+                           amazon-bedrock/ant-ling/anthropic/azure/baseten/cerebras/
+                 cloudflare-ai-gateway/cloudflare-workers-ai/deepseek/fireworks/github-
+             copilot/google/google-vertex/groq/huggingface/kimi-coding/meta/minimax/minim
+           ax-cn/mistral/moonshotai/moonshotai-cn/nvidia/openai/openai-codex/opencode/ope
+         ncode-go/openrouter/qwen-token-plan/qwen-token-plan-cn/qwen-token-plan-individua
+       l/qwen-token-plan-individual-cn/radius/together/typesafe/vercel-ai-gateway/xai/xi
+      aomi/xiaomi-token-plan-ams/xiaomi-token-plan-cn/xiaomi-token-plan-sgp/zai/zai-co
+     ding-cn/amazon-be        drock/ant-l              ing/anthropi
+    c/azure/basete            n/cerebras/              cloudflare-
+   ai-gateway/cl             oudflare-wor              kers-ai/dee
+   pseek/firewo              rks/github-c             opilot/googl
+  e/google-ver               tex/groq/hug             gingface/kim
+  i-coding/met               a/minimax/mi             nimax-cn/mis
+   tral/moons                hotai/moonsh             otai-cn/nvid
+    ia/opena                 i/openai-cod             ex/opencode/
+       o                     pencode-go/o             penrouter/q
+                             wen-token-p              lan/qwen-to
+                             ken-plan-cn              /qwen-token
+                            -plan-indivi             dual/qwen-to
+                            ken-plan-ind             ividual-cn/r
+                            adius/togeth             er/typesafe/
+                            vercel-ai-g              ateway/xai/x
+                           iaomi/xiaomi              -token-plan-
+                           ams/xiaomi-t              oken-plan-cn
+                           /xiaomi-toke              n-plan-sgp/z
+                          ai/zai-codin               g-cn/amazon-
+                          bedrock/ant-               ling/anthrop
+                         ic/azure/bas                eten/cerebra
+                         s/cloudflare                -ai-gateway/             cloudfl
+                        are-workers-                  ai/deepseek           /fireworks/
+                        github-copil                  ot/google/g          oogle-vertex
+                       /groq/huggin                   gface/kimi-c        oding/meta/mi
+                      nimax/minimax                   -cn/mistral/      moonshotai/moon
+                     shotai-cn/nvi                     dia/openai/o  penai-codex/openc
+                    ode/opencode-                      go/openrouter/qwen-token-plan/
+                   qwen-token-pl                        an-cn/qwen-token-plan-indiv
+                  idual/qwen-to                         ken-plan-individual-cn/rad
+                  ius/together                           /typesafe/vercel-ai-gat
+                  eway/xai/xi                              aomi/xiaomi-token-p
+                   lan-ams/x                                 iaomi-token-p
+                     lan-c                                        n
+
+</pre>
+      <canvas aria-hidden="true"></canvas>
+    </figure>
+    <div class="install" data-tabs data-install>
+        <div class="install__top">
+        <div role="tablist" aria-label="Where to run the install">
+          <button class="tab" type="button" role="tab" id="tab-cc" aria-controls="cmd-cc" aria-selected="true">in Claude Code</button>
+          <button class="tab" type="button" role="tab" id="tab-sh" aria-controls="cmd-sh" aria-selected="false" tabindex="-1">from a shell</button>
+        </div>
+        <small class="install__needs">Needs pi 1.5 or newer.</small>
+        </div>
+        <div class="install__body">
+          <div class="install__panels">
+            <div class="install__cmd" role="tabpanel" id="cmd-cc" aria-labelledby="tab-cc" tabindex="0"><code>/plugin install pi <span class="arg nb">--marketplace</span> <span class="arg nb">tistaharahap/claude-to-pi</span></code></div>
+            <div class="install__cmd" role="tabpanel" id="cmd-sh" aria-labelledby="tab-sh" tabindex="0"><span class="dim" aria-hidden="true">$</span><code>claude plugin install pi <span class="arg nb">--marketplace</span> <span class="arg nb">tistaharahap/claude-to-pi</span></code></div>
+          </div>
+          <button class="btn install__copy" type="button" data-copy>
+            <svg class="sheet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span data-copy-label>Copy</span>
+          </button>
+        </div>
+      </div>
+  </div>
+</section>
+<section class="sect" id="map">
+  <div class="container">
+    <div class="head head--split">
+      <h2>Agent tool in, any provider out.</h2>
+      <p class="lead">The plugin hands each run to pi.</p>
+    </div>
+    <ol class="map" data-map aria-label="How a subagent call reaches a provider">
+      <li style="--i:0"><h3>Claude Code</h3><p>You ask in plain words.</p></li>
+      <li style="--i:1"><h3>Agent tool</h3><p><code>pi:agent</code>, <code>pi:explore</code> or your agent file.</p></li>
+      <li style="--i:2"><h3>claude-to-pi</h3><p>Maps the call onto pi’s flags.</p></li>
+      <li style="--i:3"><h3>pi</h3><p>Runs the model with its own tools.</p></li>
+      <li style="--i:4" class="map__out"><p class="figure">43</p><p>providers built into pi 1.8, plus your own.</p></li>
+    </ol>
+    <p class="map__back"><span><b aria-hidden="true">&lt;--</b> Back to Claude: the report, files changed, tokens and cost.</span></p>
+    <div class="agentfile">
+      <figure class="well" data-slot="agent-file" data-kind="product" data-alt="The reviewer agent file from the plugin's README">
+        <figcaption>.claude/agents/reviewer.md</figcaption>
+        <pre><span class="ln">---</span><span class="ln">name: reviewer</span><span class="ln">description: Reviews diffs for correctness bugs. Use after any non-trivial change.</span><span class="ln">model: <span class="arg">pi:openai/gpt-5.5</span></span><span class="ln">effort: high</span><span class="ln">tools: Read, Grep, Glob</span><span class="ln">---</span><span class="ln">You are a strict code reviewer…</span></pre>
+      </figure>
+      <div class="agentfile__say">
+        <h3>Any agent file runs on pi</h3>
+        <p>Give it a pi model. Claude calls it like any other agent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect sect--ruled" id="run">
+  <div class="container">
+    <h2>What a pi subagent can do</h2>
+    <div class="pin" data-pin>
+      <div class="pin__stage" data-pin-stage></div>
+      <div class="pin__beats">
+        <article class="beat is-on" data-beat>
+          <h3>Take follow-ups</h3>
+          <p>Claude continues a pi agent with SendMessage. Esc keeps its work.</p>
+          <figure class="well well--say is-on" data-slot="run-follow-up" data-kind="product" data-alt="A follow-up prompt from the plugin's README">
+            <figcaption>your next prompt</figcaption>
+            <pre><span class="ln"><span class="dim">&gt;</span> Ask that pi agent which of those call sites are covered by tests.</span></pre>
+          </figure>
+        </article>
+        <article class="beat" data-beat>
+          <h3>Work in a copy</h3>
+          <p>Each agent gets a git worktree of its own.</p>
+          <figure class="well well--say" data-slot="run-worktree" data-kind="product" data-alt="A prompt from the plugin's README that gives one task to three models">
+            <figcaption>one task, three models</figcaption>
+            <pre><span class="ln"><span class="dim">&gt;</span> Have qwen, deepseek and gpt-mini each fix the flaky test in a worktree of their own, then compare their diffs.</span></pre>
+          </figure>
+        </article>
+        <article class="beat" data-beat>
+          <h3>Show changes and cost</h3>
+          <p>Reports list the files pi changed. A cost cap stops runs.</p>
+          <figure class="well" data-slot="run-cost" data-kind="product" data-alt="The spend total from /pi runs and the changed-files line of a report, from the plugin's README">
+            <figcaption>from /pi runs, and a run’s report</figcaption>
+            <pre><span class="ln">Spent this session, by model:</span><span class="ln">  openrouter/deepseek/deepseek-v4.1-flash: 1 run, 8.3k tokens, $0.0003</span><span class="ln">&#160;</span><span class="ln">[pi bridge: the 2 files pi changed, from its own edit and write calls: src/a.ts (1 edit, +2 &#8722;1); README.md (written, +2 &#8722;0).]</span></pre>
+          </figure>
+        </article>
+        <article class="beat" data-beat>
+          <h3>Deny rules hold inside pi</h3>
+          <p>Your Claude Code deny rules apply. pi gets the project’s MCP servers.</p>
+          <figure class="well" data-slot="run-rules" data-kind="product" data-alt="Which Claude Code deny rules apply to which pi tools, from the plugin's README">
+            <figcaption>permissions.deny, inside pi</figcaption>
+            <pre><span class="ln rule"><span class="arg">Bash(cmd *)</span><span>bash, on each part of a compound command</span></span><span class="ln rule"><span class="arg">Read(path)</span><span>read, and grep, find and ls by the folder they search</span></span><span class="ln rule"><span class="arg">Edit(path)</span><span>edit and write</span></span><span class="ln rule"><span class="arg">Write(path)</span><span>edit and write</span></span><span class="ln rule"><span class="arg">Grep, Glob, LS</span><span>grep, find and ls</span></span><span class="ln rule"><span class="arg">mcp__server__tool</span><span>pi’s MCP tools of that server</span></span></pre>
+          </figure>
+        </article>
+        <article class="beat" data-beat>
+          <h3>Retries, and /pi doctor</h3>
+          <p>Stalled providers are retried without losing work.</p>
+          <figure class="well" data-slot="run-doctor" data-kind="product" data-alt="The output of /pi doctor, from the plugin's README">
+            <figcaption>/pi doctor</figcaption>
+            <pre><span class="ln">pi executable</span><span class="ln">  &#10003; pi 1.8.0</span><span class="ln">Models</span><span class="ln">  &#10007; openai/gpt-5.5 (default, agent reviewer): provider openai is not signed in (credentials_not_configured)</span><span class="ln">      &#8594; pi auth login openai</span><span class="ln">  &#10003; openrouter/qwen/qwen3-coder (tier haiku)</span><span class="ln">This session</span><span class="ln">  &#10003; SendMessage is here: a finished pi agent can be continued with a message to its id</span><span class="ln">  &#10003; background: "auto" (a pi run goes to the background when the call asks for it)</span><span class="ln">1 problem to look at.</span></pre>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="any-model">
+  <div class="container">
+    <div class="head head--split">
+      <h2>Name it after your provider.</h2>
+      <p class="lead">Anything pi can sign in to, Claude Code can delegate to.</p>
+    </div>
+    <div class="switch" data-tabs>
+      <div class="switch__tabs" role="tablist" aria-label="Providers">
+        <button class="tab" type="button" role="tab" id="pv-bedrock" aria-controls="pp-bedrock" aria-selected="true">bedrock</button>
+        <button class="tab" type="button" role="tab" id="pv-vercel" aria-controls="pp-vercel" aria-selected="false" tabindex="-1">vercel</button>
+        <button class="tab" type="button" role="tab" id="pv-cloudflare" aria-controls="pp-cloudflare" aria-selected="false" tabindex="-1">cloudflare</button>
+        <button class="tab" type="button" role="tab" id="pv-vertex" aria-controls="pp-vertex" aria-selected="false" tabindex="-1">vertex</button>
+        <button class="tab" type="button" role="tab" id="pv-azure" aria-controls="pp-azure" aria-selected="false" tabindex="-1">azure</button>
+        <button class="tab" type="button" role="tab" id="pv-openrouter" aria-controls="pp-openrouter" aria-selected="false" tabindex="-1">openrouter</button>
+        <button class="tab" type="button" role="tab" id="pv-copilot" aria-controls="pp-copilot" aria-selected="false" tabindex="-1">copilot</button>
+        <button class="tab" type="button" role="tab" id="pv-ollama" aria-controls="pp-ollama" aria-selected="false" tabindex="-1">ollama</button>
+        <button class="tab" type="button" role="tab" id="pv-any" aria-controls="pp-any" aria-selected="false" tabindex="-1">anything</button>
+      </div>
+      <div class="alias" role="tabpanel" id="pp-bedrock" aria-labelledby="pv-bedrock" tabindex="0">
+        <div class="alias__say">
+          <p class="alias__name">claude-to-<span class="arg">bedrock</span></p>
+          <p>206 models in pi’s catalog, on your AWS profile, keys or bearer token.</p>
+        </div>
+        <pre class="well recipe"><span class="dim"># .claude/agents/reviewer.md</span>
+model: <span class="arg">pi:amazon-bedrock/qwen.qwen3-coder-next</span>
+
+<span class="dim"># sign in once</span>
+<span class="dim">$</span> export AWS_PROFILE=your-profile</pre>
+      </div>
+      <div class="alias" role="tabpanel" id="pp-vercel" aria-labelledby="pv-vercel" tabindex="0">
+        <div class="alias__say">
+          <p class="alias__name">claude-to-<span class="arg">vercel</span></p>
+          <p>335 models behind one Vercel AI Gateway key.</p>
+        </div>
+        <pre class="well recipe"><span class="dim"># .claude/agents/reviewer.md</span>
+model: <span class="arg">pi:vercel-ai-gateway/alibaba/qwen3-coder-next</span>
+
+<span class="dim"># sign in once</span>
+<span class="dim">$</span> export AI_GATEWAY_API_KEY=your-key</pre>
+      </div>
+      <div class="alias" role="tabpanel" id="pp-cloudflare" aria-labelledby="pv-cloudflare" tabindex="0">
+        <div class="alias__say">
+          <p class="alias__name">claude-to-<span class="arg">cloudflare</span></p>
+          <p>Workers AI and AI Gateway, on your Cloudflare account.</p>
+        </div>
+        <pre class="well recipe"><span class="dim"># .claude/agents/reviewer.md</span>
+model: <span class="arg">pi:cloudflare-workers-ai/@cf/zai-org/glm-5.3</span>
+
+<span class="dim"># sign in once</span>
+<span class="dim">$</span> export CLOUDFLARE_API_KEY=your-token
+<span class="dim">$</span> export CLOUDFLARE_ACCOUNT_ID=your-account</pre>
+      </div>
+      <div class="alias" role="tabpanel" id="pp-vertex" aria-labelledby="pv-vertex" tabindex="0">
+        <div class="alias__say">
+          <p class="alias__name">claude-to-<span class="arg">vertex</span></p>
+          <p>Gemini on Vertex AI, through Application Default Credentials.</p>
+        </div>
+        <pre class="well recipe"><span class="dim"># .claude/agents/reviewer.md</span>
+model: <span class="arg">pi:google-vertex/gemini-3.1-pro-preview</span>
+
+<span class="dim"># sign in once</span>
+<span class="dim">$</span> export GOOGLE_CLOUD_PROJECT=your-project
+<span class="dim">$</span> export GOOGLE_CLOUD_LOCATION=us-central1
+<span class="dim">$</span> gcloud auth application-default login</pre>
+      </div>
+      <div class="alias" role="tabpanel" id="pp-azure" aria-labelledby="pv-azure" tabindex="0">
+        <div class="alias__say">
+          <p class="alias__name">claude-to-<span class="arg">azure</span></p>
+          <p>OpenAI and Microsoft Foundry models on your Azure resource.</p>
+        </div>
+        <pre class="well recipe"><span class="dim"># .claude/agents/reviewer.md</span>
+model: <span class="arg">pi:azure/gpt-6-sol</span>
+
+<span class="dim"># sign in once</span>
+<span class="dim">$</span> export AZURE_OPENAI_API_KEY=your-key
+<span class="dim">$</span> export AZURE_OPENAI_RESOURCE_NAME=your-resource</pre>
+      </div>
+      <div class="alias" role="tabpanel" id="pp-openrouter" aria-labelledby="pv-openrouter" tabindex="0">
+        <div class="alias__say">
+          <p class="alias__name">claude-to-<span class="arg">openrouter</span></p>
+          <p>528 models. A stalled upstream is retried without losing work.</p>
+        </div>
+        <pre class="well recipe"><span class="dim"># .claude/agents/reviewer.md</span>
+model: <span class="arg">pi:openrouter/qwen/qwen3-coder</span>
+
+<span class="dim"># sign in once</span>
+<span class="dim">$</span> pi auth login openrouter</pre>
+      </div>
+      <div class="alias" role="tabpanel" id="pp-copilot" aria-labelledby="pv-copilot" tabindex="0">
+        <div class="alias__say">
+          <p class="alias__name">claude-to-<span class="arg">copilot</span></p>
+          <p>A plan you already pay for. ChatGPT, Kimi Code and SuperGrok sign in too.</p>
+        </div>
+        <pre class="well recipe"><span class="dim"># .claude/agents/reviewer.md</span>
+model: <span class="arg">pi:github-copilot/gpt-6-sol</span>
+
+<span class="dim"># sign in once</span>
+<span class="dim">$</span> pi auth login github-copilot</pre>
+      </div>
+      <div class="alias" role="tabpanel" id="pp-ollama" aria-labelledby="pv-ollama" tabindex="0">
+        <div class="alias__say">
+          <p class="alias__name">claude-to-<span class="arg">ollama</span></p>
+          <p>Local models through one entry in pi’s models.json. LM Studio, vLLM and llama.cpp too.</p>
+        </div>
+        <pre class="well recipe"><span class="dim"># ~/.pi/agent/models.json</span>
+"ollama": {
+  "baseUrl": "http://localhost:11434/v1",
+  "api": "openai-completions",
+  "apiKey": "ollama",
+  "models": [{ "id": "qwen2.5-coder:7b" }]
+}
+
+<span class="dim"># .claude/agents/reviewer.md</span>
+model: <span class="arg">pi:ollama/qwen2.5-coder:7b</span></pre>
+      </div>
+      <div class="alias" role="tabpanel" id="pp-any" aria-labelledby="pv-any" tabindex="0">
+        <div class="alias__say">
+          <p class="alias__name">claude-to-<span class="arg">anything</span></p>
+          <p>A pi provider extension covers custom protocols and sign-in flows.</p>
+        </div>
+        <pre class="well recipe"><span class="dim"># a pi extension</span>
+pi.registerProvider("your-provider", {
+  baseUrl: "https://api.your-provider.example/v1",
+  apiKey: "$YOUR_PROVIDER_API_KEY",
+  api: "openai-completions",
+  models: [{ type: "chat", id: "your-model" }]
+});
+
+<span class="dim"># .claude/agents/reviewer.md</span>
+model: <span class="arg">pi:your-provider/your-model</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect sect--ruled" id="makers">
+  <div class="container">
+    <div class="head head--split">
+      <h2>A designer,<br>a composer,<br>a painter.</h2>
+      <p class="lead">Specialist models plug into pi.</p>
+    </div>
+    <div class="bento">
+      <article class="tile tile--lead">
+        <h3>Design the landing page</h3>
+        <p>Juice-1 is a design taste model with its own MCP server.</p>
+        <pre><span class="dim">$</span> pi mcp add juice <span class="arg nb">--url</span> <span class="arg">https://api.tryjuice.ai/mcp</span>
+<span class="dim">$</span> pi mcp login juice</pre>
+      </article>
+      <article class="tile">
+        <h3>Compose the soundtrack</h3>
+        <p>ElevenLabs’ MCP server has a compose_music tool.</p>
+        <pre><span class="dim">$</span> pi mcp add elevenlabs <span class="nb">--env ELEVENLABS_API_KEY=your-key</span> <span class="arg nb">-- uvx elevenlabs-mcp</span></pre>
+      </article>
+      <article class="tile">
+        <h3>Paint the hero image</h3>
+        <p>75 image models in pi’s catalog, FLUX 3 to Nano Banana.</p>
+        <pre><span class="arg">openrouter/black-forest-labs/flux-3-image</span></pre>
+      </article>
+      <article class="tile tile--lead">
+        <h3>Draw the logo in vectors</h3>
+        <p>Recraft V4.1 Pro Vector, from a codemode script.</p>
+        <pre><span class="arg">openrouter/recraft/recraft-v4.1-pro-vector</span></pre>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="specialists">
+  <div class="container">
+    <h2>Or a model with one job.</h2>
+    <table class="index">
+      <thead><tr><th scope="col">Job</th><th scope="col">Model</th><th scope="col">Reference in pi 1.8</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Judge and route</th><td>Jev, a decision model</td><td><code>typesafe/jev-latest</code></td></tr>
+        <tr><th scope="row">Research in depth</th><td>Gemini Deep Research</td><td><code>google/deep-research-preview-04-2026</code></td></tr>
+        <tr><th scope="row">Review for security</th><td>GPT-6 Cyber</td><td><code>openai/gpt-6-cyber</code></td></tr>
+        <tr><th scope="row">Plan a robot’s move</th><td>Gemini Robotics-ER 2</td><td><code>google/gemini-robotics-er-2-preview</code></td></tr>
+        <tr><th scope="row">Read a contract</th><td>GLM 5.3 FlashX Legal</td><td><code>openrouter/z-ai/glm-5.3-flashx-legal</code></td></tr>
+        <tr><th scope="row">Answer at speed</th><td>Qwen3.8 27B on Cerebras</td><td><code>cerebras/qwen-3.8-27b</code></td></tr>
+        <tr><th scope="row">Stay on your machine</th><td>Any GGUF file</td><td>pi’s llama.cpp router</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sect sect--ruled" id="questions">
+  <div class="container faq">
+    <h2>Limits and costs, plainly</h2>
+    <dl class="rows">
+      <div><dt>Do Claude’s permission prompts apply?</dt><dd>No. Only your deny rules do. It is no sandbox.</dd></div>
+      <div><dt>Can a pi agent silently fall back to Claude?</dt><dd>Never. Without the plugin, it fails.</dd></div>
+      <div><dt>What does it cost?</dt><dd>Nothing. You pay your providers.</dd></div>
+      <div><dt>What can’t run a pi agent?</dt><dd>Workflows, teammates and <code>claude --agent</code>.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="container">
+    <p class="foot__mark">claude-to-pi</p>
+    <div class="foot__row">
+      <div class="foot__install">
+        <code>/plugin install pi <span class="arg nb">--marketplace</span> <span class="arg nb">tistaharahap/claude-to-pi</span></code>
+        <button class="btn btn--quiet" type="button" data-copy="/plugin install pi --marketplace tistaharahap/claude-to-pi"><span data-copy-label>Copy</span></button>
+      </div>
+      <nav class="foot__links" aria-label="Project">
+        <a href="https://github.com/tistaharahap/claude-to-pi">Source</a>
+        <a href="https://github.com/tistaharahap/claude-to-pi/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/tistaharahap/claude-to-pi/blob/main/LICENSE">Licence</a>
+        <a href="https://pi.dev">pi</a>
+      </nav>
+    </div>
+    <p class="foot__legal">MIT licence. Copyright 2026 Batista Harahap. Claude Code is Anthropic’s. pi is Earendil Works’.</p>
+  </div>
+</footer>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script src="art-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

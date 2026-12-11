@@ -1,0 +1,29 @@
+[
+ {
+  "shape": "Map / Diagram",
+  "theme": "terminal",
+  "axes": "dark/mono/chromatic-green",
+  "hero": "Counter",
+  "nav": "banner over a retracting bar",
+  "footer": "mast",
+  "imagery": "the product, its real output in wells, and one glyph picture",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "map-diagram/counter/banner-bar/mast/pinned-switcher-bento-index-rows/glyph",
+  "sections": [
+   "Hero (Counter)",
+   "Map",
+   "Pinned",
+   "Switcher",
+   "Bento",
+   "Index",
+   "Rows",
+   "Footer (mast)"
+  ],
+  "signature": "the letter pi printed in the names of pi's 43 providers",
+  "waived": [],
+  "prompt": "Website for claude-to-pi, a Claude Code plugin that runs subagents on pi with any provider and model",
+  "date": "2026-12-11",
+  "mode": "build"
+ }
+]
