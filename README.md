@@ -1,6 +1,6 @@
 # claude-to-pi website
 
-The landing page for [claude-to-pi](https://github.com/tistaharahap/claude-to-pi), a Claude Code plugin that runs subagents on [pi](https://pi.dev). It is published at https://claude-to-pi.sleek-inc.app.
+The landing page for [claude-to-pi](https://github.com/sleek-inc/claude-to-pi), a Claude Code plugin that runs subagents on [pi](https://pi.dev). It is published at https://claude-to-pi.sleek-inc.app.
 
 It is a static site with no build step: `index.html`, `styles.css` (which imports `tokens.css` and `base.css`), `script.js`, `art-data.js` and the self-hosted Martian Mono font in `fonts/`. Serve the folder with any static host.
 
